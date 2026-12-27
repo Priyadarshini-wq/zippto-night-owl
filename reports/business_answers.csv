@@ -1,0 +1,13 @@
+question_number,answer
+1,"316981 cleaned delivered orders across all 16 weeks"
+2,"Bengaluru ₹32123771.74; Mumbai ₹29164027.49; Gurugram ₹17017372.66; Hyderabad ₹16815852.52 (net GMV since launch)"
+3,"16.89% night orders (29343 of 173726 since launch)"
+4,"Night AOV ₹475.08; day AOV ₹575.30"
+5,"Night on-time 80.31%; day on-time 66.58%"
+6,"Night contribution margin -₹21.52/order; day +₹97.17/order"
+7,"Hyderabad: -₹52.14 per night order"
+8,"85.72% night repeat rate (7687 of 8968 night customers)"
+9,"Night refund rate 2.72%; day 1.81%"
+10,"3702 duplicate rows removed"
+11,"102224 raw rows had UTC timestamps"
+12,"Free-delivery group 0.7467 night orders/assigned user; control 0.6501; lift +14.85%"
