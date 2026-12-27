@@ -110,8 +110,15 @@ with overview:
 with cities_tab:
     st.subheader("The city average hides two very different operating models")
     st.caption("City metrics are for night orders since launch. The ₹25 fee column is a static, volume-held-constant scenario—not a causal forecast.")
-    selected_city = st.selectbox("Inspect a city", CITIES["City"].tolist())
-    city_row = CITIES.loc[CITIES["City"] == selected_city].iloc[0]
+    selected_cities = st.multiselect(
+        "Filter cities", CITIES["City"].tolist(), default=CITIES["City"].tolist()
+    )
+    if not selected_cities:
+        st.warning("Select at least one city to display its night economics.")
+        st.stop()
+    city_view = CITIES.loc[CITIES["City"].isin(selected_cities)].copy()
+    selected_city = st.selectbox("Inspect a city", selected_cities)
+    city_row = city_view.loc[city_view["City"] == selected_city].iloc[0]
 
     c1, c2, c3 = st.columns(3)
     c1.metric("Night orders", f"{int(city_row['Night orders']):,}")
@@ -129,17 +136,17 @@ with cities_tab:
         st.write("A city-specific fee-restoration scenario was not reported in the CFO memo.")
 
     fig = px.bar(
-        CITIES.sort_values("CM / order (₹)"),
+        city_view.sort_values("CM / order (₹)"),
         x="City", y="CM / order (₹)", color="CM / order (₹)",
         color_continuous_scale="RdYlGn", color_continuous_midpoint=0,
-        title="Night contribution margin by city (₹ per order)",
+        title="Night contribution margin by selected city (₹ per order)",
         hover_data=["Night orders", "Orders / store-night", "Suggested action"],
     )
     fig.add_hline(y=0, line_dash="dash", line_color="gray")
     st.plotly_chart(fig, use_container_width=True)
     st.dataframe(
-        CITIES[["City", "Night orders", "CM / order (₹)", "Orders / store-night",
-                "Static ₹25 fee scenario (₹)", "Suggested action"]],
+        city_view[["City", "Night orders", "CM / order (₹)", "Orders / store-night",
+                   "Static ₹25 fee scenario (₹)", "Suggested action"]],
         hide_index=True, use_container_width=True
     )
     st.warning(
