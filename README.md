@@ -1,43 +1,61 @@
-# Zippto Night Owl
-### Late-night grocery delivery profitability and growth analysis
+# 🦉 Zippto Night Owl
+**India AI Open · Round 2 · Data Analyst (Gen AI)**
 
-India AI Open — Round 2 project.
+**Question:** Are late-night grocery orders making or losing money?
 
-This repository contains the analysis code, SQL, tests, aggregated non-customer-level results, and the interactive Streamlit dashboard for the question: **Are late-night orders making or losing money?**
+This repository currently contains a public Streamlit dashboard and aggregated, non-customer-level analysis outputs. The raw competition dataset and customer/order-level data are deliberately not published.
 
 ## Key findings
-- 316,981 cleaned delivered orders across the 16-week analysis period.
-- Night orders (00:00–03:59 IST) are 16.89% of delivered orders since launch.
-- Night contribution margin is **-₹21.52 per order**, versus **+₹97.17** for day orders.
-- Night repeat rate is **85.72%**.
-- The free-delivery experiment increased night order frequency by **14.85%**, while conversion lift was not statistically significant.
+- 316,981 cleaned delivered orders across the 16-week period.
+- Since launch (28 Sep 2026), 29,343 night orders represent 16.89% of delivered volume.
+- Night contribution margin: **−₹21.52/order**; day contribution margin: **+₹97.17/order**.
+- Night repeat rate: **85.72%**.
+- Free delivery increased night orders per assigned user by **14.85%**, but conversion lift was not statistically significant (p = 0.377).
 
-## Run the dashboard
-Python 3.12 recommended.
+## Live dashboard
+The Streamlit app entry point is `app.py`.
 
-```bash
-pip install -r requirements.txt
-streamlit run dashboard/app.py
-```
+### Deploy on Streamlit Community Cloud
+1. Sign in at https://share.streamlit.io/ using the GitHub account that owns this repository.
+2. Select **Create app**.
+3. Repository: `Priyadarshini-wq/zippto-night-owl`
+4. Branch: `main`
+5. Main file path: `app.py`
+6. Deploy. No secrets are required.
 
-The public dashboard uses only aggregated, non-PII files in `reports/`. The raw competition dataset and row-level processed tables are intentionally excluded from this public repository.
+## Public project files
+- `app.py`: interactive dashboard built from aggregated results.
+- `reports/business_answers.csv`: all 12 business answers.
+- `reports/CFO_memo.md`: decision memo.
+- `reports/data_quality_report.md`: data-cleaning summary.
+- `reports/AI_judgment.md`: AI use and validation notes.
+- `reports/validation.md`: validation summary.
+- `requirements.txt`: dashboard dependencies.
 
-## Repository contents
-- `dashboard/`: Streamlit dashboard
-- `src/`: cleaning, metrics, unit economics, experiment analysis and report pipeline
-- `sql/`: SQL analysis and data-quality queries
-- `tests/`: automated audit tests
-- `reports/`: aggregated outputs, validation, CFO memo and final report
-- `notebooks/`: reproducible analysis notebooks (outputs cleared for privacy)
+## Main findings
+| Metric | Night | Day |
+|---|---:|---:|
+| AOV | ₹475.08 | ₹575.30 |
+| On-time delivery | 80.31% | 66.58% |
+| Refund rate | 2.72% | 1.81% |
+| Contribution margin / order | −₹21.52 | +₹97.17 |
 
-## Metric definitions
-- Night: order time from 00:00 inclusive to 04:00 exclusive, IST.
-- Since launch: 28 September 2026 onwards.
-- Contribution margin: net revenue after discounts plus delivery fee, less rider, packaging and allocated night-store costs.
-- Experiment analysis: intention-to-treat denominator includes all 42,000 assigned users, including users with zero orders.
+## City-level night contribution margin
+| City | Night CM / order |
+|---|---:|
+| Bengaluru | −₹1.77 |
+| Mumbai | −₹9.41 |
+| Gurugram | −₹50.65 |
+| Hyderabad | −₹52.14 |
+
+## Definitions
+- Night = 00:00 inclusive to 04:00 exclusive, IST.
+- Since launch = 28 Sep 2026 onwards.
+- Analysis uses cleaned, delivered, non-test orders.
+- Experiment results use intention-to-treat over all 42,000 assigned users, including users with zero orders.
 
 ## Validation
-The independent audit suite passes **8/8 tests**; the SQL/Pandas metric validation passes **21/21 checks**.
+The local analysis package was independently audited: 12/12 cleaning assertions, 21/21 SQL-versus-Pandas checks, and 8/8 independent audit tests passed.
 
-## Privacy and data handling
-The raw source dataset, customer-level tables, processed row-level data, local databases, caches and compiled files are not published. Aggregated report outputs are retained for public review.
+## Privacy
+No raw CSV dataset, customer-level data, processed order rows, database files, or credentials are published in this repository.
