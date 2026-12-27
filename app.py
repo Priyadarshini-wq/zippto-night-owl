@@ -19,10 +19,10 @@ CITIES = pd.DataFrame([
      "Orders / store-night": 40.06, "Static ₹25 fee scenario (₹)": 4.26,
      "Suggested action": "Retain; pilot repricing"},
     {"City": "Gurugram", "Night orders": 5239, "CM / order (₹)": -50.65,
-     "Orders / store-night": 23.39, "Static ₹25 fee scenario (₹)": -25.65,
+     "Orders / store-night": 23.39, "Static ₹25 fee scenario (₹)": None,
      "Suggested action": "Review hub consolidation"},
     {"City": "Hyderabad", "Night orders": 5061, "CM / order (₹)": -52.14,
-     "Orders / store-night": 22.59, "Static ₹25 fee scenario (₹)": -27.14,
+     "Orders / store-night": 22.59, "Static ₹25 fee scenario (₹)": None,
      "Suggested action": "Review hub consolidation"},
 ])
 
@@ -119,11 +119,14 @@ with cities_tab:
     c3.metric("Orders / store-night", f"{city_row['Orders / store-night']:.2f}")
 
     st.markdown(f"**Suggested action: {city_row['Suggested action']}**")
-    st.write(
-        f"Under a static ₹25 fee-restoration scenario, estimated contribution margin "
-        f"would be ₹{city_row['Static ₹25 fee scenario (₹)']:.2f} per night order, "
-        "assuming order volume does not change."
-    )
+    scenario_value = city_row["Static ₹25 fee scenario (₹)"]
+    if pd.notna(scenario_value):
+        st.write(
+            f"The CFO memo reports a static fee-restoration scenario of ₹{scenario_value:.2f} "
+            "contribution margin per night order, assuming order volume does not change."
+        )
+    else:
+        st.write("A city-specific fee-restoration scenario was not reported in the CFO memo.")
 
     fig = px.bar(
         CITIES.sort_values("CM / order (₹)"),
@@ -141,8 +144,8 @@ with cities_tab:
     )
     st.warning(
         "Bengaluru and Mumbai are close to break-even; Gurugram and Hyderabad have "
-        "substantially weaker night unit economics. Fee restoration alone does not "
-        "make the latter two cities profitable in this static scenario."
+        "substantially weaker night unit economics. Any pricing or hub change should be "
+        "piloted and evaluated against contribution margin, conversion, and demand."
     )
 
 with experiment_tab:
