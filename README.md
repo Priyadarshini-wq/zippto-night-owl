@@ -59,3 +59,13 @@ The local analysis package was independently audited: 12/12 cleaning assertions,
 
 ## Privacy
 No raw CSV dataset, customer-level data, processed order rows, database files, or credentials are published in this repository.
+
+
+## Final submission links
+- **Live dashboard:** https://zippto-night-owl-wekgx9cspxfsj4rmangtae.streamlit.app/
+- **Final report (12 business answers + CFO memo):** [reports/FINAL_SUBMISSION_REPORT.md](reports/FINAL_SUBMISSION_REPORT.md)
+- **One-page CFO memo:** [reports/CFO_memo.md](reports/CFO_memo.md)
+- **12 answers with their SQL, explanations and interpretations:** [reports/business_answers.csv](reports/business_answers.csv)
+- **SQL source:** [sql/business_questions.sql](sql/business_questions.sql), [sql/data_quality_checks.sql](sql/data_quality_checks.sql), [sql/experiment_analysis.sql), [sql/schema.sql](sql/schema.sql)
+
+The public repository excludes raw competition data and customer/order-level records. Reproduction of the analysis requires the authorized raw dataset locally; see the project instructions and SQL README.
