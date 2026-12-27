@@ -3,7 +3,7 @@
 
 **Question:** Are late-night grocery orders making or losing money?
 
-This repository currently contains a public Streamlit dashboard and aggregated, non-customer-level analysis outputs. The raw competition dataset and customer/order-level data are deliberately not published.
+This repository contains a public Streamlit decision dashboard and aggregated, non-customer-level analysis outputs. The raw competition dataset and customer/order-level data are deliberately not published.
 
 ## Key findings
 - 316,981 cleaned delivered orders across the 16-week period.
@@ -13,7 +13,7 @@ This repository currently contains a public Streamlit dashboard and aggregated, 
 - Free delivery increased night orders per assigned user by **14.85%**, but conversion lift was not statistically significant (p = 0.377).
 
 ## Live dashboard
-The Streamlit app entry point is `app.py`.
+The live dashboard is available at https://zippto-night-owl-wekgx9cspxfsj4rmangtae.streamlit.app/. The Streamlit app entry point is `app.py`.
 
 ### Deploy on Streamlit Community Cloud
 1. Sign in at https://share.streamlit.io/ using the GitHub account that owns this repository.
@@ -24,7 +24,7 @@ The Streamlit app entry point is `app.py`.
 6. Deploy. No secrets are required.
 
 ## Public project files
-- `app.py`: interactive dashboard built from aggregated results.
+- `app.py`: interactive dashboard with business overview, city economics, experiment interpretation, methodology, and aggregated CSV downloads.
 - `reports/business_answers.csv`: all 12 business answers.
 - `reports/CFO_memo.md`: decision memo.
 - `reports/data_quality_report.md`: data-cleaning summary.
